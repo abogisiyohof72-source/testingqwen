@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebCraft - Minecraft Clone</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/gui.css">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="game-canvas"></canvas>
+        
+        <!-- Crosshair -->
+        <div id="crosshair">+</div>
+        
+        <!-- Inventory GUI -->
+        <div id="inventory">
+            <div id="hotbar">
+                <div class="hotbar-slot active" data-slot="0">
+                    <div class="item-icon">🪵</div>
+                </div>
+                <div class="hotbar-slot" data-slot="1">
+                    <div class="item-icon">🧱</div>
+                </div>
+                <div class="hotbar-slot" data-slot="2">
+                    <div class="item-icon">🪨</div>
+                </div>
+                <div class="hotbar-slot" data-slot="3">
+                    <div class="item-icon">🌱</div>
+                </div>
+                <div class="hotbar-slot" data-slot="4">
+                    <div class="item-icon">💎</div>
+                </div>
+                <div class="hotbar-slot" data-slot="5">
+                    <div class="item-icon">🪵</div>
+                </div>
+                <div class="hotbar-slot" data-slot="6">
+                    <div class="item-icon">🧱</div>
+                </div>
+                <div class="hotbar-slot" data-slot="7">
+                    <div class="item-icon">🪨</div>
+                </div>
+                <div class="hotbar-slot" data-slot="8">
+                    <div class="item-icon">🌱</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Block selection indicator -->
+        <div id="block-indicator">Selected: Grass Block</div>
+        
+        <!-- Controls help -->
+        <div id="controls-help">
+            <h3>Controls:</h3>
+            <p>WASD - Move | SPACE - Jump | SHIFT - Sprint</p>
+            <p>MOUSE - Look around | LEFT CLICK - Break | RIGHT CLICK - Place</p>
+            <p>1-9 - Select block | E - Toggle Inventory | ESC - Pause</p>
+        </div>
+        
+        <!-- Pause menu -->
+        <div id="pause-menu" class="menu-overlay hidden">
+            <div class="menu-content">
+                <h2>Game Paused</h2>
+                <button id="resume-btn">Resume</button>
+                <button id="settings-btn">Settings</button>
+                <button id="quit-btn">Quit to Menu</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/voxel.js"></script>
+    <script src="js/world.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/renderer.js"></script>
+    <script src="js/input.js"></script>
+    <script src="js/game.js"></script>
+    <script>
+        // Initialize the game when the page loads
+        window.addEventListener('load', () => {
+            const game = new Game();
+            game.init();
+            game.start();
+        });
+    </script>
+</body>
+</html>

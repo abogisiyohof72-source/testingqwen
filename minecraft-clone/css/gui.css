@@ -1,0 +1,121 @@
+#inventory {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+}
+
+#hotbar {
+    display: flex;
+    gap: 5px;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 10px;
+    border-radius: 5px;
+    border: 2px solid #555;
+}
+
+.hotbar-slot {
+    width: 50px;
+    height: 50px;
+    background: rgba(139, 139, 139, 0.3);
+    border: 2px solid #555;
+    border-radius: 3px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.hotbar-slot:hover {
+    background: rgba(139, 139, 139, 0.5);
+    border-color: #777;
+}
+
+.hotbar-slot.active {
+    background: rgba(255, 255, 255, 0.3);
+    border: 2px solid #fff;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.item-icon {
+    font-size: 30px;
+}
+
+/* Full inventory when E is pressed */
+#full-inventory {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.8);
+    padding: 20px;
+    border-radius: 10px;
+    border: 2px solid #555;
+    z-index: 50;
+    display: none;
+}
+
+.inventory-grid {
+    display: grid;
+    grid-template-columns: repeat(9, 50px);
+    gap: 5px;
+    margin-bottom: 10px;
+}
+
+.inventory-row {
+    display: grid;
+    grid-template-columns: repeat(9, 50px);
+    gap: 5px;
+}
+
+.inventory-slot {
+    width: 50px;
+    height: 50px;
+    background: rgba(139, 139, 139, 0.3);
+    border: 2px solid #555;
+    border-radius: 3px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+
+.inventory-slot.selected {
+    border: 2px solid #fff;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+/* Health and hunger bars */
+#health-bar, #hunger-bar {
+    position: absolute;
+    bottom: 80px;
+    height: 20px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid #555;
+    z-index: 15;
+}
+
+#health-bar {
+    left: 20px;
+    width: 200px;
+}
+
+#hunger-bar {
+    right: 20px;
+    width: 200px;
+}
+
+.health-fill, .hunger-fill {
+    height: 100%;
+    width: 100%;
+}
+
+.health-fill {
+    background: linear-gradient(to right, #ff0000, #ff6a6a);
+}
+
+.hunger-fill {
+    background: linear-gradient(to right, #ffaa00, #ffd700);
+}
